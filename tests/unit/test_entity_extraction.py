@@ -7,3 +7,10 @@ def test_extract_single_location_from_simple_text():
     text = "Breaking news in New York today"
     result = extract_locations(text)
     assert result == ["New York"]
+
+
+def test_extract_locations_returns_empty_when_none_found():
+    """Should return empty list when no locations in text"""
+    text = "This article has no locations mentioned"
+    result = extract_locations(text)
+    assert result == []
