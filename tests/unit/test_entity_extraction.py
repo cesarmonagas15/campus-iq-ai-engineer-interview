@@ -29,3 +29,15 @@ def test_extract_locations_case_insensitive():
     result = extract_locations(text)
     # Should normalize to title case and deduplicate
     assert result == ["New York"]
+
+
+def test_extract_locations_handles_empty_string():
+    """Should return empty list for empty string"""
+    result = extract_locations("")
+    assert result == []
+
+
+def test_extract_locations_handles_none():
+    """Should return empty list for None input"""
+    result = extract_locations(None)
+    assert result == []
