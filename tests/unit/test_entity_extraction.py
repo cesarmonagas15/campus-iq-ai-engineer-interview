@@ -48,3 +48,24 @@ def test_extract_single_company():
     text = "Apple stock hits new high"
     result = extract_companies(text)
     assert result == ["AAPL"]
+
+
+def test_extract_companies_returns_empty_when_none_found():
+    """Should return empty list when no companies mentioned"""
+    text = "The weather is nice today"
+    result = extract_companies(text)
+    assert result == []
+
+
+def test_extract_companies_handles_multiple():
+    """Should find multiple companies"""
+    text = "Apple and Microsoft compete with Google"
+    result = extract_companies(text)
+    assert set(result) == {"AAPL", "MSFT", "GOOGL"}
+
+
+def test_extract_companies_deduplicates():
+    """Should deduplicate when same company mentioned twice"""
+    text = "Apple launches new Apple product"
+    result = extract_companies(text)
+    assert result == ["AAPL"]
