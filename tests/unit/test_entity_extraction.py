@@ -21,3 +21,11 @@ def test_extract_multiple_locations():
     text = "Flights from New York to London were delayed"
     result = extract_locations(text)
     assert set(result) == {"New York", "London"}
+
+
+def test_extract_locations_case_insensitive():
+    """Should find locations regardless of case"""
+    text = "Breaking news in NEW YORK and new york"
+    result = extract_locations(text)
+    # Should normalize to title case and deduplicate
+    assert result == ["New York"]
