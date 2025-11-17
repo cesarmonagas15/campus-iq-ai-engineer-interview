@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "articles": [
+    {
+      "title": "Sample News Article",
+      "description": "This is a test article",
+      "url": "https://example.com/article",
+      "publishedAt": "2025-11-10T12:00:00Z",
+      "source": {"name": "Test Source"}
+    }
+  ]
+}
