@@ -1,5 +1,6 @@
 """Database layer for news aggregator"""
 import sqlite3
+from typing import List, Dict, Any
 
 
 class Database:
@@ -55,6 +56,27 @@ class Database:
         """, (headline, description, url, published_at, source))
         self.connection.commit()
         return cursor.lastrowid
+
+    def get_news(self, limit: int = None) -> List[Dict[str, Any]]:
+        """Retrieve news articles
+
+        Args:
+            limit: Optional limit on number of articles
+
+        Returns:
+            List of articles as dictionaries
+        """
+        cursor = self.connection.cursor()
+
+        query = "SELECT * FROM news ORDER BY published_at DESC"
+        if limit:
+            query += f" LIMIT {limit}"
+
+        cursor.execute(query)
+        rows = cursor.fetchall()
+
+        # Convert to list of dicts
+        return [dict(row) for row in rows]
 
     def close(self):
         """Close database connection"""

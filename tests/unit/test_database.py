@@ -50,3 +50,26 @@ def test_insert_news_article():
     assert news_id > 0
 
     db.close()
+
+
+def test_get_news_retrieves_inserted_article():
+    """Should retrieve news articles from database"""
+    db = Database(":memory:")
+
+    # Insert test article
+    db.insert_news(
+        headline="Test Headline",
+        description="Test description",
+        url="https://example.com",
+        published_at="2025-11-10T12:00:00Z",
+        source="Test Source"
+    )
+
+    # Retrieve articles
+    articles = db.get_news()
+
+    assert len(articles) == 1
+    assert articles[0]['headline'] == "Test Headline"
+    assert articles[0]['url'] == "https://example.com"
+
+    db.close()
