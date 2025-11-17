@@ -30,3 +30,23 @@ def test_database_creates_news_table():
     assert result[0] == 'news'
 
     db.close()
+
+
+def test_insert_news_article():
+    """Should insert news article and return ID"""
+    db = Database(":memory:")
+
+    news_id = db.insert_news(
+        headline="Test Headline",
+        description="Test description",
+        url="https://example.com/article",
+        published_at="2025-11-10T12:00:00Z",
+        source="Test Source"
+    )
+
+    # Should return an ID
+    assert news_id is not None
+    assert isinstance(news_id, int)
+    assert news_id > 0
+
+    db.close()

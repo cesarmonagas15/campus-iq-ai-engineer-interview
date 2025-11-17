@@ -34,6 +34,28 @@ class Database:
 
         self.connection.commit()
 
+    def insert_news(self, headline: str, description: str, url: str,
+                    published_at: str, source: str) -> int:
+        """Insert a news article
+
+        Args:
+            headline: Article headline
+            description: Article description
+            url: Article URL
+            published_at: Publication timestamp (ISO format)
+            source: News source
+
+        Returns:
+            ID of inserted article
+        """
+        cursor = self.connection.cursor()
+        cursor.execute("""
+            INSERT INTO news (headline, description, url, published_at, source)
+            VALUES (?, ?, ?, ?, ?)
+        """, (headline, description, url, published_at, source))
+        self.connection.commit()
+        return cursor.lastrowid
+
     def close(self):
         """Close database connection"""
         if self.connection:
