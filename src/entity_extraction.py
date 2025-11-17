@@ -1,5 +1,5 @@
 """Entity extraction functions for news text"""
-from typing import List
+from typing import List, Dict
 import re
 
 
@@ -70,3 +70,18 @@ def extract_companies(text: str) -> List[str]:
             found.add(ticker)
 
     return list(found)
+
+
+def extract_entities(text: str) -> Dict[str, List[str]]:
+    """Extract both locations and companies from text
+
+    Args:
+        text: Input text to search
+
+    Returns:
+        Dict with 'locations' and 'companies' keys
+    """
+    return {
+        'locations': extract_locations(text),
+        'companies': extract_companies(text)
+    }

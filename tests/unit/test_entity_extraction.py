@@ -1,5 +1,5 @@
 """Tests for entity extraction from news text"""
-from src.entity_extraction import extract_locations, extract_companies
+from src.entity_extraction import extract_locations, extract_companies, extract_entities
 
 
 def test_extract_single_location_from_simple_text():
@@ -69,3 +69,12 @@ def test_extract_companies_deduplicates():
     text = "Apple launches new Apple product"
     result = extract_companies(text)
     assert result == ["AAPL"]
+
+
+def test_extract_entities_combines_locations_and_companies():
+    """Should extract both locations and companies from text"""
+    text = "Apple opens new store in New York"
+    result = extract_entities(text)
+
+    assert result['locations'] == ["New York"]
+    assert result['companies'] == ["AAPL"]
