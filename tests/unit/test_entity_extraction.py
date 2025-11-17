@@ -1,5 +1,5 @@
 """Tests for entity extraction from news text"""
-from src.entity_extraction import extract_locations
+from src.entity_extraction import extract_locations, extract_companies
 
 
 def test_extract_single_location_from_simple_text():
@@ -41,3 +41,10 @@ def test_extract_locations_handles_none():
     """Should return empty list for None input"""
     result = extract_locations(None)
     assert result == []
+
+
+def test_extract_single_company():
+    """Should find Apple and return ticker AAPL"""
+    text = "Apple stock hits new high"
+    result = extract_companies(text)
+    assert result == ["AAPL"]

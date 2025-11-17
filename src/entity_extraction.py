@@ -10,6 +10,19 @@ LOCATIONS = {
     'tokyo', 'berlin', 'sydney', 'toronto'
 }
 
+# Company name to ticker mapping
+COMPANY_TICKERS = {
+    'apple': 'AAPL',
+    'microsoft': 'MSFT',
+    'amazon': 'AMZN',
+    'google': 'GOOGL',
+    'meta': 'META',
+    'facebook': 'META',
+    'tesla': 'TSLA',
+    'netflix': 'NFLX',
+    'nvidia': 'NVDA',
+}
+
 
 def extract_locations(text: str) -> List[str]:
     """Extract location names from text
@@ -34,3 +47,26 @@ def extract_locations(text: str) -> List[str]:
             found.append(location.title())
 
     return found
+
+
+def extract_companies(text: str) -> List[str]:
+    """Extract company ticker symbols from text
+
+    Args:
+        text: Input text to search
+
+    Returns:
+        List of unique ticker symbols found
+    """
+    if not text:
+        return []
+
+    text_lower = text.lower()
+    found = set()
+
+    for company, ticker in COMPANY_TICKERS.items():
+        pattern = r'\b' + re.escape(company) + r'\b'
+        if re.search(pattern, text_lower):
+            found.add(ticker)
+
+    return list(found)
