@@ -14,3 +14,10 @@ def test_extract_locations_returns_empty_when_none_found():
     text = "This article has no locations mentioned"
     result = extract_locations(text)
     assert result == []
+
+
+def test_extract_multiple_locations():
+    """Should find multiple locations in text"""
+    text = "Flights from New York to London were delayed"
+    result = extract_locations(text)
+    assert set(result) == {"New York", "London"}
