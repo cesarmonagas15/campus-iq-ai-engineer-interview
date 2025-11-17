@@ -73,3 +73,26 @@ def test_get_news_retrieves_inserted_article():
     assert articles[0]['url'] == "https://example.com"
 
     db.close()
+
+
+def test_database_creates_weather_and_stocks_tables():
+    """Should create weather and stocks tables"""
+    db = Database(":memory:")
+
+    cursor = db.connection.cursor()
+
+    # Check weather table
+    cursor.execute("""
+        SELECT name FROM sqlite_master
+        WHERE type='table' AND name='weather'
+    """)
+    assert cursor.fetchone() is not None
+
+    # Check stocks table
+    cursor.execute("""
+        SELECT name FROM sqlite_master
+        WHERE type='table' AND name='stocks'
+    """)
+    assert cursor.fetchone() is not None
+
+    db.close()

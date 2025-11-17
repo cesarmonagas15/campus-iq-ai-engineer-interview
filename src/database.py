@@ -33,6 +33,41 @@ class Database:
             )
         """)
 
+        # Weather table
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS weather (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                location TEXT UNIQUE NOT NULL,
+                temperature REAL,
+                description TEXT,
+                humidity INTEGER,
+                fetched_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        # Stocks table
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS stocks (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ticker TEXT UNIQUE NOT NULL,
+                company_name TEXT,
+                price REAL NOT NULL,
+                open_price REAL,
+                fetched_at TEXT DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        # News entities junction table
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS news_entities (
+                news_id INTEGER NOT NULL,
+                entity_type TEXT NOT NULL,
+                entity_value TEXT NOT NULL,
+                FOREIGN KEY (news_id) REFERENCES news(id),
+                PRIMARY KEY (news_id, entity_type, entity_value)
+            )
+        """)
+
         self.connection.commit()
 
     def insert_news(self, headline: str, description: str, url: str,
